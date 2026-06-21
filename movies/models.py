@@ -15,7 +15,7 @@ class Movie(models.Model):
     release_year = models.IntegerField()
 
     poster = models.ImageField(
-    upload_to="posters/",
+    upload_to="posters/%Y/%m/",
     blank=True,
     null=True
 )

@@ -1,3 +1,11 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = []
+from .views import WatchlistViewSet
+
+router = DefaultRouter()
+router.register("", WatchlistViewSet, basename="watchlist")
+
+urlpatterns = [
+    path("", include(router.urls)),
+]
